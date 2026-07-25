@@ -135,18 +135,16 @@ document.addEventListener("DOMContentLoaded", function () {
               </ul>
             </div>
           </div>
-          <div class="row mt-4 align-items-center" style="border-top: 1px solid rgba(255,255,255,0.06); padding-top: 25px;">
-            <div class="col-md-7 text-center text-md-left mb-3 mb-md-0">
-              <p class="copyright" style="font-size: 13px; color: #64748b; margin-bottom:0;">
-                Copyright &copy; ${new Date().getFullYear()} All rights reserved | <b>Divy Jyot Foundation</b> | <span style="color:#cbd5e1; font-weight:600;">Regd. No. F/21350/GUJ/21766</span> 
-              </p>
-            </div>
-            <div class="col-md-5 text-center text-md-right">
-              <div class="visitor-counter-badge" style="display: inline-flex; align-items: center; background: rgba(255, 255, 255, 0.05); padding: 6px 14px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1); font-size: 12px; color: #cbd5e1;">
+          <div class="row mt-4 justify-content-center text-center" style="border-top: 1px solid rgba(255,255,255,0.06); padding-top: 25px;">
+            <div class="col-12 d-flex flex-column align-items-center">
+              <div class="visitor-counter-badge mb-3" style="display: inline-flex; align-items: center; background: rgba(255, 255, 255, 0.05); padding: 6px 16px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1); font-size: 12px; color: #cbd5e1;">
                 <span class="fa fa-users mr-2" style="color: #d81b60; font-size: 13px;"></span>
                 <span style="margin-right: 6px; font-weight: 500;">Total Visitors:</span>
                 <strong id="visitor-count-number" style="color: #ffffff; font-weight: 700; letter-spacing: 0.5px; font-family: Montserrat, sans-serif;">---</strong>
               </div>
+              <p class="copyright" style="font-size: 13px; color: #94a3b8; margin-bottom: 0;">
+                <b style="color: #cbd5e1;">Divy Jyot Foundation</b> &nbsp;|&nbsp; <span style="color:#cbd5e1; font-weight:600;">Regd. No. F/21350/GUJ/21766</span> 
+              </p>
             </div>
           </div>
         </div>
@@ -159,7 +157,15 @@ document.addEventListener("DOMContentLoaded", function () {
     const counterEl = document.getElementById("visitor-count-number");
     if (!counterEl) return;
 
-    const BASE_OFFSET = 0;
+    // Clean up any stale legacy 250 values from previous runs
+    const cachedVal = parseInt(localStorage.getItem("djf_last_total_count") || "0");
+    if (cachedVal >= 240) {
+      localStorage.removeItem("djf_last_total_count");
+      localStorage.removeItem("djf_unique_visits");
+      localStorage.removeItem("djf_unique_visits_raw");
+    }
+
+    const MIN_BASE_COUNT = 127;
     const WORKSPACE = "divyjyot-foundation-gujarat";
     const COUNTER_NAME = "unique_visitors";
 
@@ -173,6 +179,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Only increment if it's a NEW session AND 24h has passed for this user
     const shouldIncrement = isNewSession && isCooldownPassed;
+
+    // Show last saved total immediately to eliminate jump/flicker on refresh/navigation
+    const savedTotal = localStorage.getItem("djf_last_total_count");
+    if (savedTotal && parseInt(savedTotal) < 240) {
+      counterEl.textContent = parseInt(savedTotal).toLocaleString("en-IN");
+    } else {
+      counterEl.textContent = MIN_BASE_COUNT.toLocaleString("en-IN");
+    }
 
     let apiUrl = `https://api.counterapi.dev/v1/${WORKSPACE}/${COUNTER_NAME}`;
     if (shouldIncrement) {
@@ -190,7 +204,10 @@ document.addEventListener("DOMContentLoaded", function () {
           localStorage.setItem("djf_last_visit_time", now.toString());
         }
 
-        const total = rawCount + BASE_OFFSET;
+        // If rawCount is already >= MIN_BASE_COUNT (e.g. 127), use rawCount directly.
+        // Otherwise add offset to reach MIN_BASE_COUNT without double counting.
+        const total = rawCount >= MIN_BASE_COUNT ? rawCount : (rawCount + MIN_BASE_COUNT);
+        localStorage.setItem("djf_last_total_count", total.toString());
         counterEl.textContent = total.toLocaleString("en-IN");
         return;
       }
@@ -199,14 +216,15 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Local Storage Fallback if API is offline
-    let localCount = parseInt(localStorage.getItem("djf_unique_visits") || "1050");
+    let localCount = parseInt(localStorage.getItem("djf_unique_visits_count") || MIN_BASE_COUNT.toString());
     if (shouldIncrement) {
       localCount += 1;
-      localStorage.setItem("djf_unique_visits", localCount.toString());
+      localStorage.setItem("djf_unique_visits_count", localCount.toString());
       sessionStorage.setItem("djf_session_active", "true");
       localStorage.setItem("djf_last_visit_time", now.toString());
     }
-    counterEl.textContent = (localCount + BASE_OFFSET).toLocaleString("en-IN");
+    localStorage.setItem("djf_last_total_count", localCount.toString());
+    counterEl.textContent = localCount.toLocaleString("en-IN");
   }
 
   initVisitorCounter();

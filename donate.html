@@ -228,9 +228,9 @@
                   <div class="input-wrap position-relative">
                     <input type="number" id="donation-amount" name="amount" class="form-control"
                       placeholder="Enter amount (min ₹10)" min="10" required
-                      style="border-radius: 8px; border: 1px solid #cbd5e1; height: 48px; font-size: 14px; padding-left: 30px;">
-                    <span
-                      style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-weight: bold; color: #64748b; font-size: 14px;">₹</span>
+                      style="border-radius: 8px; border: 1px solid #cbd5e1; height: 48px; font-size: 14px; padding-left: 38px !important;">
+                    <span class="currency-symbol"
+                      style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-weight: bold; color: #64748b; font-size: 15px; pointer-events: none; z-index: 5;">₹</span>
                   </div>
                 </div>
 
@@ -310,28 +310,29 @@
   <script src="js/email-service.js"></script>
   <script src="js/main.js"></script>
 
-  <!-- Custom Success Modal -->
-  <div id="donation-success-modal" class="custom-modal-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center;">
-    <div class="custom-modal-content" style="background: #ffffff; padding: 30px; border-radius: 16px; max-width: 450px; width: 90%; text-align: center; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); border: 1px solid rgba(226, 232, 240, 0.8); transform: scale(0.9); transition: transform 0.3s ease;">
-      <div class="modal-icon-wrap" style="width: 60px; height: 60px; background: #dcfce7; color: #22c55e; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px;">
-        <i class="fa fa-check-circle"></i>
+  <!-- Custom Verification & Submission Modal -->
+  <div id="donation-success-modal" class="custom-modal-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(5px); z-index: 9999; align-items: center; justify-content: center;">
+    <div class="custom-modal-content" style="background: #ffffff; padding: 28px 24px; border-radius: 16px; max-width: 450px; width: 92%; text-align: center; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); border: 1px solid rgba(226, 232, 240, 0.8); transform: scale(0.9); transition: transform 0.3s ease;">
+      <div id="modal-icon-wrap" class="modal-icon-wrap" style="width: 54px; height: 54px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 24px;">
+        <i class="fa fa-shield"></i>
       </div>
-      <h3 style="font-weight: 800; color: #1e293b; font-size: 22px; margin-bottom: 12px; font-family: 'Montserrat', sans-serif;">Donation Submitted!</h3>
-      <p style="color: #475569; font-size: 14.5px; line-height: 1.6; margin-bottom: 24px; font-family: 'Inter', sans-serif;">
-        Thank you for supporting the Divy Jyot Foundation.
-        <br><br>
-        <strong>Please send your payment screenshot to our WhatsApp</strong> at
-        <a href="https://wa.me/919099038105?text=Hello%20Divy%20Jyot%20Foundation%2C%20here%20is%20my%20donation%20screenshot" target="_blank" style="color: #25d366; font-weight: 700; text-decoration: none;">
-          <i class="fa fa-whatsapp mr-1"></i> +91 90990 38105
-        </a>
-        so we can verify your contribution.
+      <h3 id="modal-title-text" style="font-weight: 800; color: #1e293b; font-size: 20px; margin-bottom: 10px; font-family: 'Montserrat', sans-serif;">WhatsApp Verification Required</h3>
+      <p id="modal-body-text" style="color: #475569; font-size: 13.5px; line-height: 1.55; margin-bottom: 20px; font-family: 'Inter', sans-serif;">
+        To prevent spam & fake submissions, please share your payment screenshot on WhatsApp.
+        Once shared, final email submission will be unlocked.
       </p>
       <div class="d-flex flex-column" style="gap: 10px;">
-        <a href="https://wa.me/919099038105?text=Hello%20Divy%20Jyot%20Foundation%2C%20here%20is%20my%20donation%20screenshot" target="_blank" class="btn btn-success py-2.5 font-weight-bold" style="background: #25d366; border: none; border-radius: 8px; color: #fff; width: 100%; display: block; text-align: center; text-decoration: none; padding: 10px 0;">
-          <i class="fa fa-whatsapp mr-1"></i> Send Screenshot on WhatsApp
+        <a id="whatsapp-send-link" href="https://wa.me/919099038105" target="_blank" class="btn btn-success py-2.5 font-weight-bold" style="background: #25d366; border: none; border-radius: 8px; color: #fff; width: 100%; display: block; text-align: center; text-decoration: none; padding: 11px 0; font-size: 14px;">
+          <i class="fa fa-whatsapp mr-1"></i> 1. Send Screenshot on WhatsApp
         </a>
-        <button type="button" id="close-success-modal-btn" class="btn btn-secondary py-2.5 font-weight-bold" style="background: #64748b; border: none; border-radius: 8px; color: #fff; width: 100%; padding: 10px 0;">
-          Close
+        <button type="button" id="confirm-donation-email-btn" class="btn btn-primary py-2.5 font-weight-bold" disabled style="background: #d81b60; border: none; border-radius: 8px; color: #fff; width: 100%; padding: 11px 0; font-size: 14px; opacity: 0.45; cursor: not-allowed;">
+          2. Complete & Send Email Details
+        </button>
+        <small id="modal-status-note" style="color: #d81b60; font-size: 11px; font-weight: 600; margin-top: 2px; display: block;">
+          * Complete Step 1 on WhatsApp to unlock Step 2
+        </small>
+        <button type="button" id="close-success-modal-btn" class="btn btn-link text-muted py-1" style="font-size: 12px; margin-top: 4px; text-decoration: underline;">
+          Cancel / Edit Details
         </button>
       </div>
     </div>

@@ -25,11 +25,18 @@
 }
 
 /* Typography & Overall Body */
+html,
 body {
   font-family: var(--font-body) !important;
   color: var(--text-dark) !important;
   background-color: #fff;
-  overflow-x: hidden;
+  overflow-x: hidden !important;
+  max-width: 100% !important;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }
 
 /* Global Form Control Polish & Typography */
@@ -71,6 +78,27 @@ textarea:focus {
   box-shadow: 0 0 0 3px rgba(216, 27, 96, 0.12) !important;
   background: #ffffff !important;
   outline: none !important;
+}
+
+/* Prefix Icon & Currency Symbol Alignment Fix for Donation Input */
+.input-wrap.position-relative input.form-control,
+.input-wrap.position-relative input#donation-amount,
+.input-wrap input#donation-amount {
+  padding-left: 38px !important;
+}
+
+.input-wrap.position-relative span,
+.input-wrap span.currency-symbol {
+  position: absolute !important;
+  left: 14px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  font-weight: 700 !important;
+  color: #64748b !important;
+  font-size: 15px !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
+  line-height: 1 !important;
 }
 
 /* Headings color */
@@ -1069,10 +1097,10 @@ textarea.form-control {
    Feedback (Testimonials) Section styling
    ========================================================================== */
 .bg-light-blue-tint {
-  background-color: #f1f5f9 !important;
-  /* Soft modern slate-light background */
-  border-top: 1px solid rgba(0, 0, 0, 0.03);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+  background-color: #e2e8f0 !important;
+  /* 10% darker modern slate background */
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .feedback-card {
@@ -1132,13 +1160,14 @@ textarea.form-control {
 }
 
 .feedback-author .author-img {
-  width: 50px;
-  height: 50px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   background-size: cover;
-  background-position: center center;
+  background-position: center 18%;
+  background-repeat: no-repeat;
   border: 2px solid #fff;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
   flex-shrink: 0;
 }
 
@@ -1208,11 +1237,12 @@ textarea.form-control {
 }
 
 .donor-author .author-img {
-  width: 50px;
-  height: 50px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   background-size: cover;
-  background-position: center center;
+  background-position: center 18%;
+  background-repeat: no-repeat;
   border: 2px solid rgba(255, 255, 255, 0.2);
   flex-shrink: 0;
 }
@@ -3565,5 +3595,230 @@ a:focus {
 @media (min-width: 1400px) {
   .container {
     max-width: 1340px !important;
+  }
+}
+
+/* ==========================================================================
+   Hero Section Mobile & Tablet Responsiveness Overhaul
+   Prevents tall vertical cropping on mobile screens.
+   Displays clear horizontal hero images with responsive text & balanced height.
+   ========================================================================== */
+
+/* ── Mobile Devices (< 768px) ── */
+@media (max-width: 767.98px) {
+  /* Main Home Slider Hero (index.html) */
+  .hero-wrap,
+  .hero-wrap.js-fullheight,
+  .home-slider,
+  .home-slider.js-fullheight,
+  .home-slider .slider-item,
+  .home-slider .slider-item.js-fullheight,
+  .home-slider .slider-text,
+  .home-slider .slider-text.js-fullheight {
+    height: 380px !important;
+    min-height: 380px !important;
+    max-height: 380px !important;
+  }
+
+  .hero-wrap .slider-item {
+    background-size: cover !important;
+    background-position: center center !important;
+  }
+
+  .home-slider .slider-text .text {
+    padding-top: 15px !important;
+    padding-bottom: 15px !important;
+  }
+
+  .home-slider .slider-text h2 {
+    font-size: 12px !important;
+    letter-spacing: 1.5px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .home-slider .slider-text h1 {
+    font-size: 21px !important;
+    line-height: 1.25 !important;
+    margin-bottom: 8px !important;
+  }
+
+  .home-slider .slider-text p.text-white {
+    font-size: 12.5px !important;
+    line-height: 1.4 !important;
+    margin-bottom: 12px !important;
+  }
+
+  .home-slider .slider-text .meta .btn {
+    padding: 7px 14px !important;
+    font-size: 11.5px !important;
+  }
+
+  /* Inner Pages Hero (hero-wrap-2 across all subpages) */
+  .hero-wrap.hero-wrap-2,
+  .hero-wrap.hero-wrap-2 .slider-text {
+    height: 250px !important;
+    min-height: 250px !important;
+    max-height: 250px !important;
+    background-size: cover !important;
+    background-position: center center !important;
+  }
+
+  .hero-wrap.hero-wrap-2 .slider-text {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 15px 0 !important;
+  }
+
+  .hero-wrap.hero-wrap-2 .slider-text .bread,
+  .hero-wrap.hero-wrap-2 .slider-text h1.bread,
+  .about-hero-content h1.bread {
+    font-size: 22px !important;
+    line-height: 1.25 !important;
+    margin-bottom: 6px !important;
+  }
+
+  .hero-wrap.hero-wrap-2 .slider-text p.lead,
+  .about-hero-content p.lead {
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+    margin-bottom: 10px !important;
+    max-width: 90% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .hero-wrap.hero-wrap-2 .breadcrumbs,
+  .about-hero-content .breadcrumbs {
+    font-size: 11px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .scroll-indicator-wrap {
+    display: none !important;
+  }
+
+  .about-hero-content .btn,
+  .hero-wrap-2 .btn {
+    padding: 6px 16px !important;
+    font-size: 11.5px !important;
+  }
+
+  /* Section Padding Polish on Mobile */
+  .ftco-section {
+    padding: 3.5em 0 !important;
+  }
+}
+
+/* ── Small Mobile Devices (< 480px) ── */
+@media (max-width: 479.98px) {
+  .hero-wrap,
+  .hero-wrap.js-fullheight,
+  .home-slider,
+  .home-slider.js-fullheight,
+  .home-slider .slider-item,
+  .home-slider .slider-item.js-fullheight,
+  .home-slider .slider-text,
+  .home-slider .slider-text.js-fullheight {
+    height: 340px !important;
+    min-height: 340px !important;
+    max-height: 340px !important;
+  }
+
+  .hero-wrap.hero-wrap-2,
+  .hero-wrap.hero-wrap-2 .slider-text {
+    height: 220px !important;
+    min-height: 220px !important;
+    max-height: 220px !important;
+  }
+
+  .home-slider .slider-text h1 {
+    font-size: 18px !important;
+  }
+
+  .hero-wrap.hero-wrap-2 .slider-text .bread,
+  .hero-wrap.hero-wrap-2 .slider-text h1.bread,
+  .about-hero-content h1.bread {
+    font-size: 19px !important;
+  }
+}
+
+/* ── Tablet Devices (768px - 991.98px) ── */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  /* Main Home Slider Hero (index.html) */
+  .hero-wrap,
+  .hero-wrap.js-fullheight,
+  .home-slider,
+  .home-slider.js-fullheight,
+  .home-slider .slider-item,
+  .home-slider .slider-item.js-fullheight,
+  .home-slider .slider-text,
+  .home-slider .slider-text.js-fullheight {
+    height: 480px !important;
+    min-height: 480px !important;
+    max-height: 480px !important;
+  }
+
+  .home-slider .slider-text h1 {
+    font-size: 34px !important;
+  }
+
+  .home-slider .slider-text p.text-white {
+    font-size: 15px !important;
+  }
+
+  /* Inner Pages Hero (hero-wrap-2) */
+  .hero-wrap.hero-wrap-2,
+  .hero-wrap.hero-wrap-2 .slider-text {
+    height: 320px !important;
+    min-height: 320px !important;
+    max-height: 320px !important;
+  }
+
+  .hero-wrap.hero-wrap-2 .slider-text .bread,
+  .hero-wrap.hero-wrap-2 .slider-text h1.bread,
+  .about-hero-content h1.bread {
+    font-size: 28px !important;
+  }
+}
+
+/* ==========================================================================
+   Mobile Header & Hamburger Navigation Spacing (No Extra BG Overrides)
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  /* Navbar Container padding from left and right screen edges */
+  .ftco_navbar .container,
+  .ftco-navbar-light .container {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+
+  /* Hamburger Toggle Button - Right spacing without extra background */
+  .ftco-navbar-light .navbar-toggler {
+    margin-right: 10px !important;
+    padding-right: 8px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  /* Hamburger Links Padding from Left Side of Screen without extra BG */
+  .ftco-navbar-light .navbar-collapse {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .ftco-navbar-light .navbar-nav {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+
+  .ftco-navbar-light .navbar-nav > .nav-item > .nav-link {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
   }
 }

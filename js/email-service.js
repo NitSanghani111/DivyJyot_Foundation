@@ -682,44 +682,131 @@ async function setupDonateForm(formId = "donate-form") {
 
     if (!isFormValid) return;
 
-    const originalText = submitBtn.value || submitBtn.innerText || "Submit Donation Details";
-    setButtonLoading(submitBtn, true, originalText);
-
-    const payload = {
+    // Save payload temporarily without sending email yet
+    window.pendingDonationPayload = {
       "Name": nameEl.value,
       "Email Address": emailEl.value,
       "Phone Number": phoneEl.value,
       "Support Initiative": initiativeEl.value,
       "Donation Amount": `Rs. ${amountEl.value}`
     };
+    window.pendingDonationSubject = `Donation Form Submitted: Rs. ${amountEl.value} by ${nameEl.value}`;
 
-    try {
-      const emailSubject = `Donation Form Submitted: Rs. ${amountEl.value} by ${nameEl.value}`;
-      await sendEmailWeb3Forms(emailSubject, payload, null, "Divy Jyot - Donation Form");
+    // Update WhatsApp link with prefilled details
+    const waLink = form.ownerDocument.getElementById("whatsapp-send-link");
+    if (waLink) {
+      const msg = `Hello Divy Jyot Foundation, here is my donation screenshot for Rs. ${amountEl.value} by ${nameEl.value}`;
+      waLink.href = `https://wa.me/919099038105?text=${encodeURIComponent(msg)}`;
+      waLink.innerHTML = `<i class="fa fa-whatsapp mr-1"></i> 1. Send Screenshot on WhatsApp`;
+    }
 
-      form.reset();
-      goToStep(1);
+    // Reset Verification Modal State
+    const confirmBtn = form.ownerDocument.getElementById("confirm-donation-email-btn");
+    const statusNote = form.ownerDocument.getElementById("modal-status-note");
+    const modalIcon = form.ownerDocument.getElementById("modal-icon-wrap");
+    const modalTitle = form.ownerDocument.getElementById("modal-title-text");
+    const modalBody = form.ownerDocument.getElementById("modal-body-text");
 
-      // Show Custom Success Modal prompting WhatsApp screenshot
-      const successModal = document.getElementById("donation-success-modal");
-      if (successModal) {
-        successModal.style.display = "flex";
-        setTimeout(() => {
-          const content = successModal.querySelector(".custom-modal-content");
-          if (content) content.style.transform = "scale(1)";
-        }, 50);
-      }
+    if (confirmBtn) {
+      confirmBtn.disabled = true;
+      confirmBtn.style.opacity = "0.45";
+      confirmBtn.style.cursor = "not-allowed";
+      confirmBtn.style.display = "block";
+      confirmBtn.innerHTML = `2. Complete & Send Email Details`;
+    }
+    if (statusNote) {
+      statusNote.textContent = "* Complete Step 1 on WhatsApp to unlock Step 2";
+      statusNote.style.color = "#d81b60";
+      statusNote.style.display = "block";
+    }
+    if (waLink) waLink.style.display = "block";
+    if (modalIcon) {
+      modalIcon.style.background = "#e0f2fe";
+      modalIcon.style.color = "#0284c7";
+      modalIcon.innerHTML = `<i class="fa fa-shield"></i>`;
+    }
+    if (modalTitle) modalTitle.textContent = "WhatsApp Verification Required";
+    if (modalBody) modalBody.textContent = "To prevent spam & fake submissions, please share your payment screenshot on WhatsApp. Once shared, final email submission will be unlocked.";
 
-      form.querySelectorAll(".form-control").forEach(el => el.classList.remove("is-valid"));
-    } catch (err) {
-      console.error("Form Submission Error:", err);
-      showFormAlert(form, "error", "Failed to submit donation: " + (err.message || "Unknown error") + ". Please try again.");
-    } finally {
-      setButtonLoading(submitBtn, false, originalText);
+    // Show Custom Verification Modal
+    const successModal = form.ownerDocument.getElementById("donation-success-modal");
+    if (successModal) {
+      successModal.style.display = "flex";
+      setTimeout(() => {
+        const content = successModal.querySelector(".custom-modal-content");
+        if (content) content.style.transform = "scale(1)";
+      }, 50);
     }
   });
 
-  // Setup modal close handler once
+  // Handle WhatsApp Link Click to Unlock Step 2
+  const waLink = document.getElementById("whatsapp-send-link");
+  const confirmBtn = document.getElementById("confirm-donation-email-btn");
+  const statusNote = document.getElementById("modal-status-note");
+
+  if (waLink && confirmBtn) {
+    waLink.addEventListener("click", function () {
+      setTimeout(() => {
+        confirmBtn.disabled = false;
+        confirmBtn.style.opacity = "1";
+        confirmBtn.style.cursor = "pointer";
+        waLink.innerHTML = `<i class="fa fa-check mr-1"></i> ✓ Step 1 Completed (WhatsApp Opened)`;
+        if (statusNote) {
+          statusNote.textContent = "✓ WhatsApp opened! Now click Step 2 below to complete submission.";
+          statusNote.style.color = "#16a34a";
+        }
+      }, 400);
+    });
+  }
+
+  // Handle Step 2 Final Email Submission
+  if (confirmBtn) {
+    confirmBtn.addEventListener("click", async function () {
+      if (confirmBtn.disabled || !window.pendingDonationPayload) return;
+
+      const originalBtnText = confirmBtn.innerText;
+      confirmBtn.disabled = true;
+      confirmBtn.innerText = "Sending Details...";
+
+      try {
+        await sendEmailWeb3Forms(window.pendingDonationSubject, window.pendingDonationPayload, null, "Divy Jyot - Donation Form");
+
+        // Clear pending payload
+        window.pendingDonationPayload = null;
+        window.pendingDonationSubject = null;
+
+        // Reset form
+        form.reset();
+        goToStep(1);
+        form.querySelectorAll(".form-control").forEach(el => el.classList.remove("is-valid"));
+
+        // Update Modal to Final Success State
+        const modalIcon = document.getElementById("modal-icon-wrap");
+        const modalTitle = document.getElementById("modal-title-text");
+        const modalBody = document.getElementById("modal-body-text");
+
+        if (modalIcon) {
+          modalIcon.style.background = "#dcfce7";
+          modalIcon.style.color = "#22c55e";
+          modalIcon.innerHTML = `<i class="fa fa-check-circle"></i>`;
+        }
+        if (modalTitle) modalTitle.textContent = "Donation Submitted!";
+        if (modalBody) modalBody.textContent = "Thank you! Your donation details have been submitted successfully. We will verify your WhatsApp screenshot and connect with you shortly.";
+
+        if (waLink) waLink.style.display = "none";
+        if (confirmBtn) confirmBtn.style.display = "none";
+        if (statusNote) statusNote.style.display = "none";
+
+      } catch (err) {
+        console.error("Form Submission Error:", err);
+        alert("Failed to submit donation details: " + (err.message || "Unknown error") + ". Please try again.");
+        confirmBtn.disabled = false;
+        confirmBtn.innerText = originalBtnText;
+      }
+    });
+  }
+
+  // Setup modal close handler
   const closeModalBtn = document.getElementById("close-success-modal-btn");
   const successModal = document.getElementById("donation-success-modal");
   if (closeModalBtn && successModal) {

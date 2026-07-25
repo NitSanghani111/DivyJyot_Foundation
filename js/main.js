@@ -14,12 +14,17 @@
 
 
 	var fullHeight = function() {
-
-		$('.js-fullheight').css('height', $(window).height());
+		var setHeight = function() {
+			if ($(window).width() >= 992) {
+				$('.js-fullheight').css('height', $(window).height());
+			} else {
+				$('.js-fullheight').css('height', '');
+			}
+		};
+		setHeight();
 		$(window).resize(function(){
-			$('.js-fullheight').css('height', $(window).height());
+			setHeight();
 		});
-
 	};
 	fullHeight();
 
