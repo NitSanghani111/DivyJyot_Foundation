@@ -78,48 +78,34 @@ document.addEventListener("DOMContentLoaded", function () {
                 Divy Jyot Foundation is a registered social impact organization dedicated to creating awareness about food safety, educating consumers, supporting regulatory compliance, and working towards a healthier, adulteration-free Gujarat.
               </p>
               <div class="mb-4" style="font-size: 13.5px; color: #cbd5e1; line-height: 1.8;">
-                <p class="mb-1"><span class="fa fa-map-marker mr-2" style="color:#d81b60;"></span>2nd Floor, PUSHP
-												BUSINESS CAMPUS, A-218,Vastral Gam Metro Station, Ahmedabad, Gujarat
+                <p class="mb-1"><span class="fa fa-map-marker mr-2" style="color:#d81b60;"></span>A-218, PUSHP
+												BUSINESS CAMPUS, Vastral Gam Metro Station, Ahmedabad, Gujarat
 												382418, India</p>
 
                 </br>
                 <p class="mb-1"><span class="fa fa-phone mr-2" style="color:#d81b60;"></span> General: +91 90990 38105</p>
-                <p class="mb-1"><span class="fa fa-phone mr-2" style="color:#d81b60;"></span> Helpline: +91 87805 18680</p>
-                <p class="mb-1"><span class="fa fa-envelope mr-2" style="color:#d81b60;"></span> info@divyjyotfoundation.com</p>
+                <p class="mb-1"><span class="fa fa-phone mr-2" style="color:#d81b60;"></span> Helpline: +91 8780851868</p>
+                <p class="mb-1"><span class="fa fa-envelope mr-2" style="color:#d81b60;"></span> divyjyotfoundation027@gmail.com</p>
                 <p class="mb-1"><span class="fa fa-globe mr-2" style="color:#d81b60;"></span> <a href="https://www.divyjyotfoundation.com" target="_blank" style="color:#94a3b8;">www.divyjyotfoundation.com</a></p>
               </div>
               <ul class="ftco-footer-social p-0 mb-4 d-flex">
                 <li style="list-style:none; margin-right:8px;"><a href="" data-toggle="tooltip" data-placement="top" title="Facebook" class="d-flex align-items-center justify-content-center" style="width:36px; height:36px; border-radius:50%;"><span class="fa fa-facebook"></span></a></li>
                 <li style="list-style:none; margin-right:8px;"><a href="https://youtube.com/@divynewsgujarat?si=lgfT7i7bnQNr-T1y" data-toggle="tooltip" data-placement="top" title="youtube" class="d-flex align-items-center justify-content-center" style="width:36px; height:36px; border-radius:50%;"><span class="fa fa-youtube"></span></a></li>
-                <li style="list-style:none; margin-right:8px;"><a href="https://www.instagram.com/divyjyotfoundation027?igsh=eWQxN2l1eDB1MnB0" target="_blank" rel="noopener noreferrer" data-toggle="tooltip" data-placement="top" title="Instagram" class="d-flex align-items-center justify-content-center" style="width:36px; height:36px; border-radius:50%;"><span class="fa fa-instagram"></span></a></li>
+                <li style="list-style:none; margin-right:8px;"><a href="https://www.instagram.com/divyjyotfoundation027" target="_blank" rel="noopener noreferrer" data-toggle="tooltip" data-placement="top" title="Instagram" class="d-flex align-items-center justify-content-center" style="width:36px; height:36px; border-radius:50%;"><span class="fa fa-instagram"></span></a></li>
               </ul>
               <p><a href="donate.html" class="btn btn-primary px-4 py-2" style="font-size:13px; border-radius:30px !important;">Support Our Work</a></p>
             </div>
             <div class="col-md-6 col-lg-3 mb-4 mb-md-0">
               <h2 class="footer-heading" style="font-family: Montserrat, sans-serif;">Latest News</h2>
-              <div class="block-21 mb-4 d-flex">
-                <div class="text">
-                  <h3 class="heading" style="font-size: 14px; font-weight:600; line-height: 1.4; margin-bottom: 5px;"><a href="campaign.html" style="color: #cbd5e1;">Gujarat Food Safety Campaign Launched</a></h3>
-                  <div class="meta" style="font-size: 11px; color: #64748b;">
-                    <span class="fa fa-calendar mr-1"></span> Jul 15, 2026 &nbsp;&bull;&nbsp; <span class="fa fa-user mr-1"></span> Admin
-                  </div>
-                </div>
-              </div>
-              <div class="block-21 mb-4 d-flex">
-                <div class="text">
-                  <h3 class="heading" style="font-size: 14px; font-weight:600; line-height: 1.4; margin-bottom: 5px;"><a href="volunteer.html" style="color: #cbd5e1;">Phase 2 Volunteer Drive Begins</a></h3>
-                  <div class="meta" style="font-size: 11px; color: #64748b;">
-                    <span class="fa fa-calendar mr-1"></span> Jul 10, 2026 &nbsp;&bull;&nbsp; <span class="fa fa-user mr-1"></span> Admin
-                  </div>
-                </div>
-              </div>
+            
+              <p>Currently No any Latest News</p>
             </div>
             <div class="col-md-6 col-lg-3 pl-lg-4 mb-4 mb-md-0">
               <h2 class="footer-heading" style="font-family: Montserrat, sans-serif;">Current Activity</h2>
               <ul class="list-unstyled" style="font-size:14px; line-height:2.0;">
-                <li><a href="campaign.html" class="py-1 d-block" style="color: #94a3b8;"><span class="fa fa-chevron-right mr-2" style="font-size:10px; color:#d81b60;"></span>Vadodara Adulteration Camp</a></li>
-                <li><a href="campaign.html" class="py-1 d-block" style="color: #94a3b8;"><span class="fa fa-chevron-right mr-2" style="font-size:10px; color:#d81b60;"></span>Ahmedabad School Outreach</a></li>
-                <li><a href="about.html" class="py-1 d-block" style="color: #94a3b8;"><span class="fa fa-chevron-right mr-2" style="font-size:10px; color:#d81b60;"></span>Interactive Footprint Map</a></li>
+                <li><a href="campaign.html" class="py-1 d-block" style="color: #94a3b8;"><span class="fa fa-chevron-right mr-2" style="font-size:10px; color:#d81b60;"></span>Ahmedabad City & Rural Adulteration Camp</a></li>
+                <li><a href="campaign.html" class="py-1 d-block" style="color: #94a3b8;"><span class="fa fa-chevron-right mr-2" style="font-size:10px; color:#d81b60;"></span>Ahmedabad Apartment & Housing Society Awareness campagine </a></li>
+                <li><a href="about.html" class="py-1 d-block" style="color: #94a3b8;"><span class="fa fa-chevron-right mr-2" style="font-size:10px; color:#d81b60;"></span>Food Adulteration Drive.</a></li>
               </ul>
             </div>
             <div class="col-md-6 col-lg-3 mb-4 mb-md-0">
@@ -132,6 +118,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <li><a href="team.html" class="py-1 d-block" style="color: #94a3b8;"><span class="fa fa-chevron-right mr-2" style="font-size:10px; color:#d81b60;"></span>Team Profile</a></li>
                 <li><a href="volunteer.html" class="py-1 d-block" style="color: #94a3b8;"><span class="fa fa-chevron-right mr-2" style="font-size:10px; color:#d81b60;"></span>Volunteer Sign-Up</a></li>
                 <li><a href="contact.html" class="py-1 d-block" style="color: #94a3b8;"><span class="fa fa-chevron-right mr-2" style="font-size:10px; color:#d81b60;"></span>Contact Us</a></li>
+                <li><a href="donate.html" class="py-1 d-block" style="color: #94a3b8;"><span class="fa fa-chevron-right mr-2" style="font-size:10px; color:#d81b60;"></span>Donation</a></li>
               </ul>
             </div>
           </div>

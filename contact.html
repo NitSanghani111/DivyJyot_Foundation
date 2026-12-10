@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+	<meta name="robots" content="noindex, nofollow">
 	<title>Contact Us - Divy Jyot Foundation | Ahmedabad, Gujarat</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -22,6 +23,89 @@
 	<link rel="stylesheet" href="css/style.css">
 	<link rel="stylesheet" href="css/custom.css">
 	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+	<style>
+		/* Contact Page Custom Hero Styling */
+		.contact-hero {
+			width: 100% !important;
+			height: auto !important;
+			min-height: 0 !important;
+			max-height: none !important;
+			aspect-ratio: 2 / 1 !important;
+			background-size: cover !important;
+			background-position: center center !important;
+			background-repeat: no-repeat !important;
+			position: relative !important;
+		}
+
+		/* Force container to 100% height & flex-end so text stays nicely positioned above the bottom edge */
+		.contact-hero .container {
+			height: 100% !important;
+			display: flex !important;
+			flex-direction: column !important;
+			justify-content: flex-end !important;
+			position: relative !important;
+			z-index: 10 !important;
+			padding-bottom: 72px !important;
+		}
+
+		.contact-hero .slider-text {
+			height: auto !important;
+			min-height: 0 !important;
+			width: 100% !important;
+			margin: 0 !important;
+			padding: 0 !important;
+		}
+
+		.contact-hero .slider-text .ftco-animate,
+		.contact-hero .slider-text .col-md-9 {
+			padding: 0 !important;
+			margin: 0 !important;
+			text-align: left !important;
+		}
+
+		/* Gradient dark overlay: subtle at top, darker at bottom for maximum text readability */
+		.contact-hero .overlay {
+			background: linear-gradient(180deg, rgba(9, 22, 42, 0.15) 0%, rgba(9, 22, 42, 0.75) 100%) !important;
+			opacity: 1 !important;
+		}
+
+		.contact-hero .breadcrumbs {
+			color: rgba(255, 255, 255, 0.85) !important;
+			text-align: left !important;
+			font-size: 14px !important;
+			margin-bottom: 4px !important;
+		}
+
+		.contact-hero .breadcrumbs a {
+			color: rgba(255, 255, 255, 0.85) !important;
+		}
+
+		.contact-hero h1.bread {
+			color: #ffffff !important;
+			font-weight: 800 !important;
+			font-size: 38px !important;
+			text-align: left !important;
+			line-height: 1.1 !important;
+			margin: 0 !important;
+			text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
+		}
+
+		/* Mobile responsive text sizing */
+		@media (max-width: 767.98px) {
+			.contact-hero .container {
+				padding-bottom: 12px !important;
+			}
+
+			.contact-hero .breadcrumbs {
+				font-size: 11px !important;
+			}
+
+			.contact-hero h1.bread {
+				font-size: 22px !important;
+			}
+		}
+	</style>
 </head>
 
 <body>
@@ -29,7 +113,7 @@
 	<!-- Reusable Header Navigation Placeholder -->
 	<div id="header-placeholder"></div>
 
-	<section class="hero-wrap hero-wrap-2" style="background-image: url('images/contact_hero.png');"
+	<section class="hero-wrap contact-hero" style="background-image: url('images/contact.png');"
 		data-stellar-background-ratio="0.5">
 		<div class="overlay"></div>
 		<div class="container">
@@ -57,7 +141,9 @@
 										<span class="fa fa-map-marker"></span>
 									</div>
 									<h4>Our Location</h4>
-									<p>Ahmedabad, Gujarat, India</p>
+									<p>A-218, PUSHP
+										BUSINESS CAMPUS,Vastral Gam Metro Station, Ahmedabad, Gujarat
+										382418, India</p>
 								</div>
 							</div>
 							<div class="col-md-6 col-lg-3 mb-4 mb-lg-0">
@@ -70,7 +156,7 @@
 										<a href="tel:+919099038105">+91 90990 38105</a><br>
 										<small style="font-size:11px; color:rgba(255,255,255,0.55);">Food Complaint
 											Helpline:</small><br>
-										<a href="tel:+918780518680">+91 87805 18680</a>
+										<a href="tel:+918780851868">+91 8780851868</a>
 									</p>
 								</div>
 							</div>
@@ -81,7 +167,8 @@
 									</div>
 									<h4>Email Support</h4>
 									<p>
-										<a href="mailto:info@divyjyotfoundation.com">info@divyjyotfoundation.com</a>
+										<a
+											href="mailto:divyjyotfoundation027@gmail.com">divyjyotfoundation027@gmail.com</a>
 									</p>
 								</div>
 							</div>
@@ -179,18 +266,18 @@
 
 										<div class="info-item">
 											<h5>Office Address</h5>
-											<p>Divy Jyot Foundation<br>2nd Floor, PUSHP
-												BUSINESS CAMPUS, A-218,Vastral Gam Metro Station, Ahmedabad, Gujarat
+											<p>Divy Jyot Foundation<br>A-218, PUSHP
+												BUSINESS CAMPUS,Vastral Gam Metro Station, Ahmedabad, Gujarat
 												382418, India</p>
 											<p style="font-size:13px; margin-top:8px;">
 												<span class="fa fa-phone mr-1"></span> <a href="tel:+919099038105"
 													style="color:rgba(255,255,255,0.8);">+91 90990 38105</a><br>
 												<span class="fa fa-phone mr-1"></span> Helpline: <a
-													href="tel:+918780518680" style="color:rgba(255,255,255,0.8);">+91
-													87805 18680</a><br>
+													href="tel:+918780851868" style="color:rgba(255,255,255,0.8);">+91
+													8780851868</a><br>
 												<span class="fa fa-envelope mr-1"></span> <a
-													href="mailto:info@divyjyotfoundation.com"
-													style="color:rgba(255,255,255,0.8);">info@divyjyotfoundation.com</a><br>
+													href="mailto:divyjyotfoundation027@gmail.com"
+													style="color:rgba(255,255,255,0.8);">divyjyotfoundation027@gmail.com</a><br>
 												<span class="fa fa-globe mr-1"></span> <a
 													href="https://www.divyjyotfoundation.com" target="_blank"
 													style="color:rgba(255,255,255,0.8);">www.divyjyotfoundation.com</a>
